@@ -22,8 +22,9 @@ export default async function CardPage(props: PageProps<"/card/[id]">) {
   const card = getCard(id);
   if (!card) notFound();
 
-  // Other prints of the same card (alternate art / rarity, same name & role).
-  const otherPrints = cards.filter(
+  // Other cards sharing this name & role: alternate art/rarity prints and
+  // re-imagined versions across sets.
+  const related = cards.filter(
     (c) => c.id !== card.id && c.name === card.name && c.type === card.type,
   );
 
@@ -97,13 +98,13 @@ export default async function CardPage(props: PageProps<"/card/[id]">) {
         </div>
       </div>
 
-      {otherPrints.length > 0 && (
+      {related.length > 0 && (
         <div className="mt-12">
           <h2 className="mb-3 text-lg font-bold">
-            Other prints ({otherPrints.length})
+            Other cards named {card.name} ({related.length})
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {otherPrints.slice(0, 10).map((c) => (
+            {related.slice(0, 10).map((c) => (
               <CardFace key={c.id} card={c} href={`/card/${c.id}`} />
             ))}
           </div>
